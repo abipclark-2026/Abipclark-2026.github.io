@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Rhythm API tests case study · Abigail Clark</title>
+<meta name="description" content="Black-box Playwright API tests for a household app on Supabase: what's covered today, what's planned, and how the tests fit the architecture.">
+<link rel="canonical" href="https://aspiringoptimist.dev/work/daily-rhythm-api-tests/">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aspiring Optimist">
+<meta property="og:title" content="Daily Rhythm API tests case study · Abigail Clark">
+<meta property="og:description" content="Black-box Playwright API tests for a household app on Supabase: what's covered today, what's planned, and how the tests fit the architecture.">
+<meta property="og:url" content="https://aspiringoptimist.dev/work/daily-rhythm-api-tests/">
+<meta property="og:image" content="https://aspiringoptimist.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abigail Clark, Quality Engineer: automation, API and data validation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header">
+<a class="brand" href="/" aria-label="Abigail Clark, home"><span class="brand-mark" aria-hidden="true">AO</span><span class="brand-text"><span class="brand-name">Abigail Clark</span><span class="brand-sub">Aspiring Optimist</span></span></a>
+<nav class="nav" aria-label="Main">
+<a href="/work/" aria-current="page">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/about/">About</a>
+<a class="btn" href="/resume.pdf">Résumé</a>
+</nav>
+</header>
+<main id="main">
+<a class="crumb" href="/work/">← All work</a>
+<section class="case-hero">
+<span class="status status-dev">In development</span>
+<h1 class="display">Daily Rhythm API tests</h1>
+<p class="lede" style="max-width:780px;font-size:clamp(18px,2.2vw,21px)">Black-box API tests for my own app. They call its backend over HTTP the same way the app does, against a separate staging project that only holds test data. The app's code stays private; the tests are public.</p>
+<dl class="meta">
+<div><dt>My role</dt><dd>Test strategy, test design and the tests themselves</dd></div>
+<div><dt>Built with</dt><dd class="tech" style="font-size:14px;color:var(--ink)">Playwright · TypeScript · Supabase</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/abipclark-2026/Daily-Rhythm-API-Tests">Public repo on GitHub ↗</a></dd></div>
+</dl>
+</section>
+
+<section class="section" aria-labelledby="cov-h">
+<div class="section-head"><h2 id="cov-h" class="h2">Coverage, honestly</h2><p class="small">Matches the repo README</p></div>
+<div class="table-wrap" role="region" aria-labelledby="cov-h" tabindex="0">
+<table>
+<thead><tr><th scope="col">Area</th><th scope="col">What's checked</th><th scope="col" style="width:190px">Status</th></tr></thead>
+<tbody>
+<tr><td>Sign-in</td><td class="muted">Right credentials return a token · a wrong password is rejected</td><td><span class="status status-dev">2 tests written</span></td></tr>
+<tr><td>Environments</td><td class="muted">Staging values come from a local .env file that's never committed</td><td><span class="status status-completed">In place</span></td></tr>
+<tr><td>Reporting</td><td class="muted">Playwright HTML report</td><td><span class="status status-completed">In place</span></td></tr>
+<tr><td>Households</td><td class="muted">Create · join with an invite code · expired and wrong codes</td><td><span class="status status-planned">Planned</span></td></tr>
+<tr><td>Data isolation</td><td class="muted">Each family sees only its own data · personal tasks stay private</td><td><span class="status status-planned">Planned</span></td></tr>
+<tr><td>CI</td><td class="muted">Run the suite in GitHub Actions on every push</td><td><span class="status status-planned">Planned</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" aria-labelledby="arch-h">
+<h2 id="arch-h" class="h2" style="margin-bottom:24px">How it fits together</h2>
+<div class="arch">
+<div class="arch-col">
+<p class="eyebrow">The app · private repo</p>
+<div class="node"><strong>Daily Rhythm (iPhone)</strong><p>Expo + TypeScript</p></div>
+<p class="arrow" aria-hidden="true">↓ HTTPS</p>
+<div class="node node-out"><strong>In the app's CI</strong><p>Unit tests (Jest), a typecheck and database security tests run in GitHub Actions on every push</p></div>
+</div>
+<div class="arch-col">
+<p class="eyebrow">Backend · Supabase</p>
+<div class="node node-soft"><strong>Auth</strong><p>Sign-in by emailed code</p></div>
+<div class="node node-soft"><strong>REST API</strong><p>Households, invites, tasks</p></div>
+<div class="node node-dark"><strong>PostgreSQL + row-level security</strong><p>Each household can only read its own rows</p></div>
+</div>
+<div class="arch-col">
+<p class="eyebrow">This repo · public</p>
+<div class="node node-in"><strong>Playwright API tests</strong><p>Call Auth and the REST API directly, against the staging project only</p></div>
+<p class="arrow" aria-hidden="true">↑ tests the backend</p>
+<div class="node node-out"><strong>Staging project</strong><p>Same schema, test data only</p></div>
+</div>
+</div>
+<p class="small" style="margin-top:16px">Solid border: in this repo. Dashed border: outside it. Dark: the security boundary these tests exist to prove.</p>
+</section>
+
+<section class="section split" aria-labelledby="why-h" style="gap:40px">
+<div class="stack">
+<h2 id="why-h" class="h2">Why the negative tests matter most</h2>
+<p class="muted">A family app holds kids' names and routines. The most important check isn't that sign-in works; it's that one household can never read another's data. That's what the next round of tests targets.</p>
+</div>
+<pre aria-label="The test file and its test names">tests/auth.spec.ts
+  Sign-in
+    · signs in with the right password and gets a token
+    · rejects a wrong password</pre>
+</section>
+
+<nav class="section links" aria-label="More work" style="justify-content:space-between">
+<a href="/work/prep-cycle-kit/">← Prep Cycle Kit</a><a class="link-strong" href="/daily-rhythm/">See the product it tests →</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="stack" style="gap:6px">
+<p>© 2026 Abigail Clark · Aspiring Optimist · AO Studio</p>
+<p class="motto">Testing thoughtfully. Building with purpose. Always learning.</p>
+</div>
+<nav class="foot-links" aria-label="Footer">
+<a href="/">Home</a><a href="/work/">Work</a><a href="/studio/">Studio</a><a href="/about/">About</a>
+<a href="https://github.com/abipclark-2026">GitHub</a><a href="https://www.linkedin.com/in/abigail-clark702">LinkedIn</a>
+</nav>
+</footer>
+</div>
+</body>
+</html>

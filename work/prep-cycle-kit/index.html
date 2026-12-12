@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prep Cycle Kit case study · Abigail Clark</title>
+<meta name="description" content="How an AI-assisted QA workflow with review gates and a checker cut test case prep from 2–3 days to about 2 hours per story.">
+<link rel="canonical" href="https://aspiringoptimist.dev/work/prep-cycle-kit/">
+<meta name="theme-color" content="#F8F5EF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aspiring Optimist">
+<meta property="og:title" content="Prep Cycle Kit case study · Abigail Clark">
+<meta property="og:description" content="How an AI-assisted QA workflow with review gates and a checker cut test case prep from 2–3 days to about 2 hours per story.">
+<meta property="og:url" content="https://aspiringoptimist.dev/work/prep-cycle-kit/">
+<meta property="og:image" content="https://aspiringoptimist.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abigail Clark, Quality Engineer: automation, API and data validation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header">
+<a class="brand" href="/" aria-label="Abigail Clark, home"><span class="brand-mark" aria-hidden="true">AO</span><span class="brand-text"><span class="brand-name">Abigail Clark</span><span class="brand-sub">Aspiring Optimist</span></span></a>
+<nav class="nav" aria-label="Main">
+<a href="/work/" aria-current="page">Work</a>
+<a href="/studio/">Studio</a>
+<a href="/about/">About</a>
+<a class="btn" href="/resume.pdf">Résumé</a>
+</nav>
+</header>
+<main id="main">
+<a class="crumb" href="/work/">← All work</a>
+<section class="case-hero">
+<div class="badges"><span class="status status-completed">Completed</span><span class="tag" style="background:var(--mist)">Built for my QA team</span></div>
+<h1 class="display">Prep Cycle Kit</h1>
+<p class="lede" style="max-width:760px;font-size:clamp(18px,2.2vw,21px)">A QA workflow that turns a story's acceptance criteria into reviewed test cases, logged spec questions and automation-ready Playwright skeletons. AI drafts. I decide. A checker makes every gate provable.</p>
+<dl class="meta">
+<div><dt>My role</dt><dd>Designed the workflow, wrote the prompts and the checker</dd></div>
+<div><dt>Built with</dt><dd class="tech" style="font-size:14px;color:var(--ink)">Prompts · Node.js · Playwright · GitHub Actions</dd></div>
+<div><dt>Ideas from</dt><dd>AWS AI-Driven Development Lifecycle (AI-DLC)</dd></div>
+<div><dt>Code</dt><dd><a href="https://github.com/abipclark-2026/Test-Case-dev-Prep-Kit-forQA">Public repo on GitHub ↗</a></dd></div>
+</dl>
+</section>
+
+<section class="section" aria-labelledby="impact-h">
+<div class="dark-panel studio-panel" style="gap:40px">
+<div>
+<h2 id="impact-h" class="eyebrow">Impact</h2>
+<p class="big-number">2–3 days → ~2 hours</p>
+<p class="muted">Test case development per story on my team, before and after the kit: about 83–89% less time.</p>
+</div>
+<div><figure class="chart">
+<div class="bar-row"><span>Before · 2–3 days (12–18 focus hours)</span>
+<div class="bar" aria-hidden="true"><span class="solid-before" style="width:66.7%"></span><span class="range-before" style="width:33.3%"></span></div></div>
+<div class="bar-row"><span>After · about 2 hours</span>
+<div class="bar" aria-hidden="true"><span class="after" style="width:11.1%"></span></div></div>
+<figcaption class="chart-note">Team estimate, at 6 focus hours a day: 1 − 2/12 ≈ 83% and 1 − 2/18 ≈ 89%. The hatched part is the range between 2 and 3 days.</figcaption>
+</figure></div>
+</div>
+</section>
+
+<section class="section split" aria-labelledby="problem-h">
+<h2 id="problem-h" class="h2">The problem</h2>
+<div class="grid" style="--min:260px;gap:28px">
+<div class="point"><h3>Coverage is a guess</h3><p>Nobody can say which acceptance line a case proves, or which lines have no case at all.</p></div>
+<div class="point"><h3>Spec gaps show up late</h3><p>Vague words like "immediately" surface during execution, when they cost the most to fix.</p></div>
+<div class="point"><h3>Automation starts from zero</h3><p>Engineers re-derive steps the manual cases already hold, or automate everything and get a flaky suite.</p></div>
+<div class="point"><h3>"Done" is subjective</h3><p>There's no checkable gate between drafting cases and trusting them.</p></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="flow-h">
+<h2 id="flow-h" class="h2" style="margin-bottom:24px">The workflow</h2>
+<ol class="flow">
+<li><span class="phase">Phase 0</span><strong>Requirements</strong><span>Is the story testable?</span></li>
+<li><span class="phase">Phase 1</span><strong>Analysis</strong><span>Scope, variants, vague words</span></li>
+<li><span class="phase">Phase 1</span><strong>Test design</strong><span>Cases, boundaries, negatives</span></li>
+<li><span class="phase">Phase 2</span><strong>Gap finding</strong><span>Every case mapped to an AC line</span></li>
+<li><span class="phase">Phase 3</span><strong>Validation</strong><span>Spec questions logged and closed</span></li>
+<li><span class="phase">Gate</span><strong>Review</strong><span>Checker prints GO or NO-GO</span></li>
+<li><span class="phase">Phase 4</span><strong>Automation ready</strong><span>Triage + parked skeletons</span></li>
+</ol>
+<p class="small">Gaps found in Phase 2 loop back to test design. Answers that change behavior in Phase 3 loop back to gap finding.</p>
+</section>
+
+<section class="section" aria-labelledby="ai-h">
+<h2 id="ai-h" class="h2" style="margin-bottom:24px">Where AI helps, and where I decide</h2>
+<div class="grid" style="--min:300px">
+<div class="panel"><h3>AI drafts</h3><ul class="plain-list"><li>Test cases in a fixed 7-column format</li><li>The case-to-AC coverage map</li><li>Clarification questions from vague wording</li><li>Playwright skeletons for chosen cases</li></ul></div>
+<div class="panel panel-strong"><h3>I decide, at each gate</h3><ul class="plain-list"><li>Gate 0: scope · Gate A: coverage choices</li><li>Gate B: approve the drafted cases</li><li>Gates C–D: review the code and every failure</li><li>Gate E: 3 clean runs before a pull request</li></ul></div>
+<div class="panel panel-soft"><h3>The checker proves it</h3><ul class="plain-list"><li>CSV shape and duplicate names</li><li>Every AC line covered, or waived with a reason</li><li>No test without an assertion</li><li>No failing, flaky or skipped runs</li></ul></div>
+</div>
+</section>
+
+<section class="section split" aria-labelledby="ex-h" style="gap:40px">
+<div class="stack">
+<h2 id="ex-h" class="h2">Worked example: SauceDemo</h2>
+<p class="muted">One public story, SD-102 "Browse and sort the product inventory", run through every phase.</p>
+<pre aria-label="Excerpt of the example acceptance criteria">A2. A sort control offers four options …
+    The default is Name (A to Z).
+A3. Selecting a sort option reorders the
+    product list immediately.
+<span class="code-note">    ↑ "immediately" became spec question C2</span></pre>
+<p class="small">The acceptance criteria and spec answers were written for the demo. Expected results follow SauceDemo's public behavior but weren't run against the live site.</p>
+</div>
+<dl class="stat-grid">
+<div><dt>acceptance lines to test cases</dt><dd>14 → 20</dd></div>
+<div><dt>high-priority gaps caught in Phase 2</dt><dd>2</dd></div>
+<div><dt>spec questions logged, 1 vague answer sent back</dt><dd>5</dd></div>
+<div><dt>parked Playwright skeletons</dt><dd>4</dd></div>
+<div style="grid-column:1/-1;flex-direction:row"><p><strong>Verdict: GO.</strong> 13 lines covered, 1 waived with a logged reason.</p></div>
+</dl>
+</section>
+
+<nav class="section links" aria-label="More work" style="justify-content:space-between">
+<a href="/work/">← All work</a><a class="link-strong" href="/work/daily-rhythm-api-tests/">Next: Daily Rhythm API tests →</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="stack" style="gap:6px">
+<p>© 2026 Abigail Clark · Aspiring Optimist · AO Studio</p>
+<p class="motto">Testing thoughtfully. Building with purpose. Always learning.</p>
+</div>
+<nav class="foot-links" aria-label="Footer">
+<a href="/">Home</a><a href="/work/">Work</a><a href="/studio/">Studio</a><a href="/about/">About</a>
+<a href="https://github.com/abipclark-2026">GitHub</a><a href="https://www.linkedin.com/in/abigail-clark702">LinkedIn</a>
+</nav>
+</footer>
+</div>
+</body>
+</html>
